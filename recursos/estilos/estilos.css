@@ -30,18 +30,12 @@ header {
   background-color: var(--color-primary);
   border-color: var(--color-primary);
 }
-.hero {
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color:#fff;
-  background-image: url("../imagenes/hero_1.jpg");
-  background-size: cover;
-  background-position: center;
+.hero-carousel {
   position: relative;
+  height: 100vh;
+  color:#fff;
 }
-.hero::before {
+.hero-carousel::before {
   content: "";
   position: absolute;
   top: 0;
@@ -50,8 +44,36 @@ header {
   bottom: 0;
   background: rgba(0,0,0,0.45);
 }
-.hero .container {
+.hero-carousel.theme-dark::before {
+  background: rgba(0,0,0,0.45);
+}
+.hero-carousel.theme-light::before {
+  background: rgba(255,255,255,0.35);
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
   text-align: center;
-  position: relative;
   z-index: 1;
+}
+.hero-carousel.theme-dark .hero-overlay {
+  color: #fff;
+}
+.hero-carousel.theme-light .hero-overlay {
+  color: #000;
+}
+.hero-carousel .carousel,
+.hero-carousel .carousel-inner,
+.hero-carousel .carousel-item {
+  height: 100%;
+}
+.hero-carousel .carousel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.negro{
+  color: #000;
 }
